@@ -1,0 +1,140 @@
+/* ===== 贪吃蛇 Snake Game —— 样式骨架 ===== */
+
+:root {
+  --bg: #111418;
+  --grid: #1e2330;
+  --snake: #4caf50;
+  --food: #ff5252;
+  --text: #e8e8e8;
+  --muted: #8a90a0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.hidden {
+  display: none;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.game-container {
+  text-align: center;
+}
+
+.game-container h1 {
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  margin: 0 auto;
+}
+
+#game-canvas {
+  background: var(--grid);
+  border: 2px solid #2c3344;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* 游戏结束叠加层 */
+.game-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  border-radius: 8px;
+}
+
+.game-over.hidden {
+  display: none;
+}
+
+.game-over .go-title {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.game-over .go-score {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* 暂停叠加层 */
+.paused {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.paused.hidden {
+  display: none;
+}
+
+.hud {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 14px;
+  font-size: 18px;
+}
+
+#start-btn {
+  margin-top: 18px;
+  padding: 10px 32px;
+  font-size: 16px;
+  color: #fff;
+  background: var(--snake);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+
+#start-btn:hover {
+  opacity: 0.9;
+}
+
+#restart-btn {
+  margin-top: 18px;
+  margin-left: 12px;
+  padding: 10px 32px;
+  font-size: 16px;
+  color: #fff;
+  background: #3a4154;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+
+#restart-btn:hover {
+  opacity: 0.9;
+}

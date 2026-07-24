@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贪吃蛇</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-container">
+    <h1>贪吃蛇</h1>
+
+    <div class="hud">
+      <span>分数：<span id="score">0</span></span>
+    </div>
+
+    <!-- 400 x 400 游戏区域 -->
+    <div class="canvas-wrap">
+      <canvas id="game-canvas" width="400" height="400"></canvas>
+      <div id="game-over" class="game-over hidden">
+        <div class="go-title">游戏结束</div>
+        <div class="go-score">最终分数：<span id="final-score">0</span></div>
+      </div>
+      <div id="paused" class="paused hidden">已暂停</div>
+    </div>
+
+    <button id="start-btn" type="button">开始</button>
+    <button id="restart-btn" type="button" class="hidden">重新开始</button>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

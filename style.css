@@ -39,8 +39,8 @@ body {
 
 .canvas-wrap {
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: min(400px, 90vw);
+  height: min(400px, 90vw);
   margin: 0 auto;
 }
 
@@ -50,7 +50,48 @@ body {
   border-radius: 8px;
   display: block;
   margin: 0 auto;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* 触屏滑动时不滚动页面 */
 }
+
+/* 手机 / 触屏方向键 */
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  width: min(240px, 70vw);
+  height: min(240px, 70vw);
+  margin: 22px auto 0;
+}
+
+.dpad-btn {
+  width: 100%;
+  height: 100%;
+  font-size: clamp(20px, 6vw, 28px);
+  color: var(--text);
+  background: #2c3344;
+  border: 1px solid #3a4154;
+  border-radius: 14px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dpad-btn:active {
+  background: var(--snake);
+  color: #fff;
+}
+
+#dir-up    { grid-area: 1 / 2; }
+#dir-left  { grid-area: 2 / 1; }
+#dir-right { grid-area: 2 / 3; }
+#dir-down  { grid-area: 3 / 2; }
 
 /* 游戏结束叠加层 */
 .game-over {

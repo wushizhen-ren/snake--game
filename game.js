@@ -152,7 +152,23 @@ function restart() {
   timerId = setInterval(tick, STEP_INTERVAL); // 立即重新开始
 }
 
-// ---------- 键盘输入：方向键 / WASD 转向（禁止 180° 掉头）----------
+// ---------- 转向（键盘与手机按钮共用）：禁止 180° 掉头 ----------
+function setDirection(want) {
+  if (!running) return; // 游戏未开始不响应转向
+
+  // 禁止直接反向：以「当前实际方向 direction」为基准判断，
+  // 这样即使一拍内连按/连点多个方向，也不会出现掉头撞自己的情况
+  if (
+    (want === 'up'    && direction === 'down')  ||
+    (want === 'down'  && direction === 'up')    ||
+    (want === 'left'  && direction === 'right') ||
+    (want === 'right' && direction === 'left')
+  ) return;
+
+  nextDirection = want;
+}
+
+// ---------- 键盘输入：方向键 / WASD 转向 ----------
 function handleKey(e) {
   // 空格：暂停 / 继续（仅游戏进行中有效）
   if (e.code === 'Space') {
@@ -172,18 +188,23 @@ function handleKey(e) {
   const want = map[e.code];
   if (!want) return;
 
-  // 禁止直接反向：以「当前实际方向 direction」为基准判断，
-  // 这样即使一拍内连按两个键，也不会出现掉头撞自己的情况
-  if (
-    (want === 'up'    && direction === 'down')  ||
-    (want === 'down'  && direction === 'up')    ||
-    (want === 'left'  && direction === 'right') ||
-    (want === 'right' && direction === 'left')
-  ) return;
-
-  nextDirection = want;
+  setDirection(want);
   e.preventDefault(); // 阻止方向键滚动页面
 }
+
+// ---------- 手机 / 触屏方向键 ----------
+function bindDir(btnId, dir) {
+  const btn = document.getElementById(btnId);
+  // pointerdown 同时覆盖鼠标与触摸，配合 preventDefault 避免 300ms 延迟与双击
+  btn.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    setDirection(dir);
+  });
+}
+bindDir('dir-up', 'up');
+bindDir('dir-left', 'left');
+bindDir('dir-right', 'right');
+bindDir('dir-down', 'down');
 
 // ---------- 启动 ----------
 // 页面加载时先画出静止的蛇
